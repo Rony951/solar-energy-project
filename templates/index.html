@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Énergie solaire</title>
+<body style="font-family:Arial; max-width:500px; margin:30px auto">
+<h2>Prédiction de l'énergie solaire</h2>
+<form method="post">
+  {% for c in features %}
+    <label>{{ c }}</label><br>
+    <input type="number" step="any" name="{{ c }}" value="{{ request.form.get(c, '') }}" required><br><br>
+  {% endfor %}
+  <button type="submit">Prédire</button>
+</form>
+{% if result is not none %}<h3>Énergie prédite : {{ result }}</h3>{% endif %}
+</body>
+
